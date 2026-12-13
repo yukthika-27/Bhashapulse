@@ -1,0 +1,7 @@
+streamlit
+librosa
+soundfile
+numpy
+scipy
+python-dotenv
+requests

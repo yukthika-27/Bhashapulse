@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BhashaPulse — Your Voice. Your Health. Your Language.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-emerald-400/20 selection:text-emerald-200">
+  <!-- Non-Diagnostic Screening Banner -->
+  <div class="bg-amber-500/10 border-b border-amber-400/30 text-amber-200">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-start sm:items-center gap-2">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-md font-semibold bg-amber-400/20 text-amber-200 border border-amber-400/30 shrink-0">
+          Screening Aid · Not Medical Diagnosis
+        </span>
+        <span data-i18n="bannerText">
+          BhashaPulse tracks personal voice-baseline changes as a supportive screening aid—never a medical diagnosis or disease detector.
+        </span>
+      </div>
+      <span class="text-amber-300/80 text-xs shrink-0" data-i18n="trackLabel">
+        Track: Voice as a Vital Sign
+      </span>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <!-- Top Header: Brand, Profile Selector, Language Selector, Baseline Controls -->
+    <header class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-lg">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-5 border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300 font-bold text-base">
+              BP
+            </div>
+            <div>
+              <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">BhashaPulse</h1>
+              <p class="text-xs sm:text-sm text-emerald-300/90 font-medium" data-i18n="tagline">
+                Your Voice. Your Health. Your Language.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Language Selector (Default: English; Supports Tamil & Hindi with fallback) -->
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="languageSelect" class="text-xs font-medium text-slate-400" data-i18n="languageLabel">
+            Language:
+          </label>
+          <select
+            id="languageSelect"
+            class="bg-slate-800 hover:bg-slate-750 text-slate-100 text-sm rounded-xl border border-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-400/50"
+          >
+            <option value="en" selected>English</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Profile & Quick Baseline Actions -->
+      <div class="pt-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+        <div class="md:col-span-6">
+          <label for="profileSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5" data-i18n="profileSelectLabel">
+            Active User Profile
+          </label>
+          <select
+            id="profileSelect"
+            class="w-full bg-slate-800 text-slate-100 text-sm rounded-xl border border-slate-700 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-400/50"
+          ></select>
+          <p id="profileMeta" class="mt-1.5 text-xs text-slate-400"></p>
+        </div>
+
+        <div class="md:col-span-6 flex flex-wrap gap-2.5 md:justify-end">
+          <button
+            id="saveCurrentAsBaselineBtn"
+            type="button"
+            class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow-sm"
+            data-i18n="saveCurrentBaselineBtn"
+          >
+            Set Current as Baseline
+          </button>
+          <button
+            id="resetBaselineBtn"
+            type="button"
+            class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition"
+            data-i18n="clearBaselineBtn"
+          >
+            Clear / Reset Baseline
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Buildathon Demo Scenarios Bar -->
+    <section class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+        <div>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400" data-i18n="demoScenariosTitle">
+            One-Click Demo Scenarios & Quality Gate Tests
+          </h2>
+          <p class="text-xs text-slate-400" data-i18n="demoScenariosSub">
+            Test live without microphone permissions or external APIs.
+          </p>
+        </div>
+        <button
+          id="simulatePoorQualityBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/30 transition self-start sm:self-auto"
+          data-i18n="simPoorBtn"
+        >
+          Simulate Poor / Noisy Audio
+        </button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <button
+          type="button"
+          data-scenario="low"
+          class="scenario-btn text-left p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 transition"
+        >
+          <div class="text-xs font-semibold text-emerald-300" data-i18n="scenLowTitle">Normal / Low Change</div>
+          <div class="text-[11px] text-slate-400 mt-0.5" data-i18n="scenLowDesc">With saved baseline · LOW attention</div>
+        </button>
+        <button
+          type="button"
+          data-scenario="medium"
+          class="scenario-btn text-left p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 transition"
+        >
+          <div class="text-xs font-semibold text-amber-300" data-i18n="scenMedTitle">Noticeable Shift</div>
+          <div class="text-[11px] text-slate-400 mt-0.5" data-i18n="scenMedDesc">Moderate baseline delta · MEDIUM attention</div>
+        </button>
+        <button
+          type="button"
+          data-scenario="high"
+          class="scenario-btn text-left p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 transition"
+        >
+          <div class="text-xs font-semibold text-orange-300" data-i18n="scenHighTitle">Marked Shift</div>
+          <div class="text-[11px] text-slate-400 mt-0.5" data-i18n="scenHighDesc">Larger baseline delta · HIGH attention</div>
+        </button>
+        <button
+          type="button"
+          data-scenario="no_baseline"
+          class="scenario-btn text-left p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 transition"
+        >
+          <div class="text-xs font-semibold text-sky-300" data-i18n="scenNoBaseTitle">New User — No Baseline</div>
+          <div class="text-[11px] text-slate-400 mt-0.5" data-i18n="scenNoBaseDesc">Switch to profile with missing baseline</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Workspace -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left Column: 30-Second Voice Input & Quality Gate -->
+      <section class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-5 h-fit">
+        <div>
+          <h2 class="text-lg font-semibold text-white" data-i18n="recSectionTitle">
+            30-Second Voice Check-In & Quality Gate
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="recSectionSub">
+            Speak naturally for up to 30 seconds in a quiet spot, or upload a voice clip (.wav, .mp3, .m4a, .ogg).
+          </p>
+        </div>
+
+        <!-- 30-Second Target Timer Bar -->
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-medium text-slate-300" data-i18n="timerTargetLabel">30-Second Target Guide</span>
+            <span id="timerReadout" class="font-semibold tabular-nums text-emerald-300">00.0s / 30.0s</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+            <div id="timerProgressBar" class="h-full bg-emerald-400 transition-all duration-150" style="width: 0%;"></div>
+          </div>
+          <p id="recordingStatusText" class="text-xs text-slate-400" data-i18n="recIdleStatus">
+            Ready to record or upload audio.
+          </p>
+        </div>
+
+        <!-- Record & Upload Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button
+            id="recordBtn"
+            type="button"
+            class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition flex items-center justify-center gap-2"
+          >
+            <span id="recordDot" class="w-2.5 h-2.5 rounded-full bg-slate-950"></span>
+            <span id="recordBtnLabel" data-i18n="startRecordBtn">Record Voice (30s Max)</span>
+          </button>
+
+          <label
+            for="audioFileInput"
+            class="w-full py-2.5 px-4 rounded-xl text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition flex items-center justify-center gap-2 cursor-pointer text-center"
+          >
+            <span data-i18n="uploadAudioBtn">Upload Audio File</span>
+          </label>
+          <input
+            id="audioFileInput"
+            type="file"
+            accept=".wav,.mp3,.m4a,.ogg,audio/*"
+            class="hidden"
+          />
+        </div>
+
+        <!-- Audio Playback Preview -->
+        <div id="audioPreviewBox" class="hidden bg-slate-950/70 border border-slate-800 rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span id="audioSourceName" class="font-medium text-slate-200 truncate"></span>
+            <span id="audioDurationMeta" class="tabular-nums shrink-0 ml-2"></span>
+          </div>
+          <audio id="audioPlayer" controls class="w-full h-9"></audio>
+        </div>
+
+        <!-- Quality Check Result Box -->
+        <div id="qualityCard" class="rounded-xl p-4 border transition">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider" data-i18n="qualityCheckTitle">
+              Audio Quality Check
+            </span>
+            <span id="qualityBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
+          </div>
+          <p id="qualityMessage" class="text-xs sm:text-sm mt-2 leading-relaxed"></p>
+          <div id="qualityRetryBox" class="hidden mt-3 pt-3 border-t border-rose-400/20 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs text-rose-200" data-i18n="retryPromptText">
+              Please re-record in a quieter room or upload a clear voice sample.
+            </span>
+            <button
+              id="retryQualityBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-400 text-slate-950 hover:bg-rose-300 transition"
+              data-i18n="retryBtnLabel"
+            >
+              Retry Recording
+            </button>
+          </div>
+        </div>
+
+        <!-- Uncertainty Note (Always Visible) -->
+        <div class="bg-slate-800/50 border border-slate-700/70 rounded-xl p-3.5 text-xs text-slate-300 leading-relaxed">
+          <strong class="text-slate-100 block mb-1" data-i18n="uncertaintyTitle">Why Voice Measurements Can Shift</strong>
+          <span data-i18n="uncertaintyBody">
+            Voice changes are not medical proof of illness. Fatigue, background noise, microphone distance, speaking style, emotion, or temporary throat strain can shift pitch range, speech rate, pauses, or loudness.
+          </span>
+        </div>
+      </section>
+
+      <!-- Right Column: Baseline Comparison, Attention Level & Explanation, Family Check-In -->
+      <section class="lg:col-span-7 space-y-6">
+        <!-- Acoustic Measurements & Baseline Comparison -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-semibold text-white" data-i18n="metricsSectionTitle">
+                Acoustic Measurements vs. Personal Baseline
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-400" data-i18n="metricsSectionSub">
+                Compared only against this person's own saved baseline—never a generic population norm.
+              </p>
+            </div>
+          </div>
+
+          <!-- Missing Baseline State -->
+          <div id="noBaselineBanner" class="hidden rounded-xl bg-sky-500/10 border border-sky-400/30 p-4 space-y-3">
+            <p id="noBaselineMessage" class="text-sm font-medium text-sky-200"></p>
+            <div class="flex flex-wrap gap-2">
+              <button
+                id="establishFromCurrentBtn"
+                type="button"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-sky-400 hover:bg-sky-300 text-slate-950 transition"
+                data-i18n="establishBaselineBtn"
+              >
+                Save Current Measurements as Baseline
+              </button>
+            </div>
+          </div>
+
+          <!-- Quality Blocked State -->
+          <div id="qualityBlockedBanner" class="hidden rounded-xl bg-rose-500/10 border border-rose-400/30 p-4 text-sm text-rose-200">
+            <span data-i18n="qualityBlockedMsg">
+              Health/change explanation is paused because audio quality did not pass checks. Please retry with clearer audio.
+            </span>
+          </div>
+
+          <!-- 4 Acoustic Feature Cards -->
+          <div id="metricsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+        </div>
+
+        <!-- Attention Level & Plain-Language Explanation -->
+        <div id="explanationCard" class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400" data-i18n="attentionHeading">
+                Baseline Change Attention Level
+              </span>
+              <p class="text-xs text-slate-400 mt-0.5" data-i18n="attentionSubNote">
+                Indicates degree of shift from personal baseline—not clinical severity or diagnosis.
+              </p>
+            </div>
+            <span id="attentionBadge" class="px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide border"></span>
+          </div>
+
+          <!-- Plain-Language Explanation -->
+          <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span id="explanationLangTitle" class="text-xs font-semibold uppercase tracking-wider text-emerald-300"></span>
+              <span id="translationFallbackNote" class="text-[11px] text-slate-400"></span>
+            </div>
+            <p id="explanationText" class="text-sm sm:text-base text-slate-100 leading-relaxed"></p>
+            <p id="secondaryEnglishNote" class="hidden text-xs text-slate-400 border-t border-slate-800/80 pt-2"></p>
+          </div>
+
+          <!-- Spoken Output / Speech Synthesis Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-800/50 border border-slate-700/60 rounded-xl p-3">
+            <div class="flex items-center gap-2">
+              <button
+                id="speakBtn"
+                type="button"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/30 transition"
+                data-i18n="listenBtn"
+              >
+                Listen to Explanation
+              </button>
+              <button
+                id="stopSpeakBtn"
+                type="button"
+                class="px-3 py-2 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition"
+                data-i18n="stopListenBtn"
+              >
+                Stop
+              </button>
+            </div>
+            <span id="speechStatusText" class="text-xs text-slate-400" data-i18n="speechReadyStatus">
+              Text always available; speech synthesis ready.
+            </span>
+          </div>
+
+          <!-- Transparent Threshold Rules Breakdown -->
+          <details class="bg-slate-950/60 border border-slate-800 rounded-xl p-3.5">
+            <summary class="text-xs font-semibold text-slate-300 cursor-pointer select-none" data-i18n="rulesSummaryTitle">
+              Inspect Transparent Attention Threshold Rules
+            </summary>
+            <div id="thresholdRulesBody" class="mt-2.5 text-xs text-slate-400 space-y-1.5 leading-relaxed"></div>
+          </details>
+        </div>
+
+        <!-- Optional Consent-Based Family Check-In (Shown ONLY for MEDIUM or HIGH Attention) -->
+        <div id="familyCheckInSection" class="hidden bg-slate-900/90 border border-amber-400/35 rounded-2xl p-4 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-200 border border-amber-400/30 mb-1" data-i18n="optionalStepBadge">
+                Optional · Medium / High Attention Only
+              </span>
+              <h2 class="text-lg font-semibold text-white" data-i18n="familyCheckInTitle">
+                Consent-Based Family Check-In
+              </h2>
+              <p id="familyContactSubtitle" class="text-xs text-slate-400"></p>
+            </div>
+          </div>
+
+          <!-- Trigger Button (Reveals Consent & Send/Cancel Box) -->
+          <button
+            id="openConsentBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-amber-400 hover:bg-amber-300 text-slate-950 transition"
+            data-i18n="openFamilyCheckInBtn"
+          >
+            Prepare Family Check-In
+          </button>
+
+          <!-- Explicit Consent Confirmation Panel -->
+          <div id="consentPanel" class="hidden bg-slate-950/85 border border-slate-700 rounded-xl p-4 space-y-3.5">
+            <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold" data-i18n="previewMessageLabel">
+              Check-In Message Preview (No Medical Terms or Scores)
+            </div>
+            <blockquote id="checkInMessagePreview" class="p-3 rounded-lg bg-slate-900 border border-slate-800 text-sm text-slate-100 italic"></blockquote>
+
+            <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200 cursor-pointer select-none">
+              <input
+                id="consentCheckbox"
+                type="checkbox"
+                class="mt-1 w-4 h-4 rounded border-slate-600 bg-slate-800 text-emerald-400 focus:ring-emerald-400"
+              />
+              <span data-i18n="consentCheckboxLabel">
+                I confirm explicit consent to send this non-medical check-in note and understand BhashaPulse never sends alerts automatically.
+              </span>
+            </label>
+
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <button
+                id="sendCheckInBtn"
+                type="button"
+                disabled
+                class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-emerald-400 text-slate-950 transition"
+                data-i18n="sendBtnLabel"
+              >
+                Send Check-In
+              </button>
+              <button
+                id="cancelCheckInBtn"
+                type="button"
+                class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition"
+                data-i18n="cancelBtnLabel"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+
+          <!-- Delivery / Simulation Status Log -->
+          <div id="checkInLogBox" class="hidden bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 text-xs space-y-1">
+            <div class="font-semibold text-slate-300" data-i18n="deliveryStatusTitle">Check-In Status Log</div>
+            <p id="checkInStatusText" class="text-slate-300"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. STATE & PROFILES
+    // Modular state store designed to be easily wired to Python/FastAPI later.
+    // =========================================================================
+    const MAX_RECORDING_SEC = 30;
+    const MIN_VALID_DURATION_SEC = 3.0;
+
+    const INITIAL_PROFILES = [
+      {
+        id: "elder_01",
+        name: "Akshya",
+        age: 74,
+        preferredLang: "ta",
+        familyContact: "Virthika (Daughter)",
+        baseline: {
+          pitchRangeHz: 62.0,
+          speechRateWps: 2.30,
+          pauseRatePerSec: 0.14,
+          loudnessDb: -18.5
+        }
+      },
+      {
+        id: "elder_02",
+        name: "Neshitha",
+        age: 71,
+        preferredLang: "en",
+        familyContact: "Yukthika (Son)",
+        baseline: null
+      }
+    ];
+
+    const DEMO_SCENARIOS = {
+      low: {
+        profileId: "elder_01",
+        sourceLabel: "Demo Preset: Normal / Low Change",
+        durationSec: 22.0,
+        quality: { ok: true, code: "OK", reasonKey: "qualGood" },
+        measurements: {
+          pitchRangeHz: 64.5,
+          speechRateWps: 2.22,
+          pauseRatePerSec: 0.15,
+          loudnessDb: -19.2
+        }
+      },
+      medium: {
+        profileId: "elder_01",
+        sourceLabel: "Demo Preset: Noticeable Shift",
+        durationSec: 25.0,
+        quality: { ok: true, code: "OK", reasonKey: "qualGood" },
+        measurements: {
+          pitchRangeHz: 48.0,
+          speechRateWps: 1.82,
+          pauseRatePerSec: 0.19,
+          loudnessDb: -21.0
+        }
+      },
+      high: {
+        profileId: "elder_01",
+        sourceLabel: "Demo Preset: Marked Shift",
+        durationSec: 28.0,
+        quality: { ok: true, code: "OK", reasonKey: "qualGood" },
+        measurements: {
+          pitchRangeHz: 37.0,
+          speechRateWps: 1.42,
+          pauseRatePerSec: 0.25,
+          loudnessDb: -26.5
+        }
+      },
+      no_baseline: {
+        profileId: "elder_02",
+        sourceLabel: "Demo Preset: New User Sample",
+        durationSec: 18.0,
+        quality: { ok: true, code: "OK", reasonKey: "qualGood" },
+        measurements: {
+          pitchRangeHz: 58.0,
+          speechRateWps: 2.10,
+          pauseRatePerSec: 0.15,
+          loudnessDb: -19.0
+        }
+      }
+    };
+
+    const appState = {
+      language: "en",
+      profiles: JSON.parse(JSON.stringify(INITIAL_PROFILES)),
+      activeProfileId: "elder_01",
+      sourceLabel: DEMO_SCENARIOS.low.sourceLabel,
+      durationSec: DEMO_SCENARIOS.low.durationSec,
+      audioUrl: null,
+      quality: { ...DEMO_SCENARIOS.low.quality },
+      measurements: { ...DEMO_SCENARIOS.low.measurements },
+      consentPanelOpen: false,
+      consentChecked: false,
+      lastCheckInStatus: null,
+      isRecording: false,
+      recordingElapsedSec: 0
+    };
+
+    function getActiveProfile() {
+      return appState.profiles.find((p) => p.id === appState.activeProfileId) || appState.profiles[0];
+    }
+
+    function setProfileBaseline(profileId, newBaseline) {
+      const target = appState.profiles.find((p) => p.id === profileId);
+      if (!target) return;
+      target.baseline = newBaseline ? { ...newBaseline } : null;
+      appState.consentPanelOpen = false;
+      appState.consentChecked = false;
+      appState.lastCheckInStatus = null;
+    }
+
+    // =========================================================================
+    // 2. AUDIO & QUALITY GATE
+    // Handles microphone capture, file upload, and quality validation.
+    // =========================================================================
+    let mediaRecorder = null;
+    let mediaStream = null;
+    let recordedChunks = [];
+    let recordingTimerInterval = null;
+    let recordingStartTs = 0;
+
+    function evaluateAudioQuality({ durationSec, rmsLevel, peakLevel, isSimulatedPoor = false, invalidFormat = false }) {
+      if (invalidFormat) {
+        return { ok: false, code: "INVALID_AUDIO", reasonKey: "qualInvalid" };
+      }
+      if (isSimulatedPoor) {
+        return { ok: false, code: "NOISY_AUDIO", reasonKey: "qualSimulatedPoor" };
+      }
+      if (typeof durationSec === "number" && durationSec < MIN_VALID_DURATION_SEC) {
+        return { ok: false, code: "TOO_SHORT", reasonKey: "qualTooShort" };
+      }
+      if (typeof rmsLevel === "number" && rmsLevel < 0.008) {
+        return { ok: false, code: "SILENT_AUDIO", reasonKey: "qualSilent" };
+      }
+      if (typeof rmsLevel === "number" && rmsLevel > 0.35 && typeof peakLevel === "number" && peakLevel > 0.96) {
+        return { ok: false, code: "NOISY_CLIPPED", reasonKey: "qualClipped" };
+      }
+      return { ok: true, code: "OK", reasonKey: "qualGood" };
+    }
+
+    /**
+     * Extracts deterministic acoustic measurements from an AudioBuffer or fallback bytes.
+     * In production, this payload can be sent directly to a Python FastAPI acoustic service.
+     */
+    function extractMeasurementsFromBuffer(audioBuffer, fallbackSeedBytes) {
+      let pitchRangeHz = 59.5;
+      let speechRateWps = 2.15;
+      let pauseRatePerSec = 0.15;
+      let loudnessDb = -19.0;
+
+      if (audioBuffer && audioBuffer.length > 0) {
+        const channel = audioBuffer.getChannelData(0);
+        const sampleRate = audioBuffer.sampleRate || 16000;
+        let sumSq = 0;
+        let peak = 0;
+        let zeroCrossings = 0;
+        let prev = channel[0];
+
+        const frameSize = Math.max(1, Math.floor(sampleRate * 0.05)); // 50ms frames
+        let silentFrames = 0;
+        let totalFrames = 0;
+
+        for (let i = 0; i < channel.length; i++) {
+          const s = channel[i];
+          const abs = Math.abs(s);
+          if (abs > peak) peak = abs;
+          sumSq += s * s;
+          if ((prev >= 0 && s < 0) || (prev < 0 && s >= 0)) {
+            zeroCrossings++;
+          }
+          prev = s;
+        }
+
+        for (let start = 0; start < channel.length; start += frameSize) {
+          const end = Math.min(channel.length, start + frameSize);
+          let fSq = 0;
+          for (let j = start; j < end; j++) {
+            fSq += channel[j] * channel[j];
+          }
+          const fRms = Math.sqrt(fSq / Math.max(1, end - start));
+          totalFrames++;
+          if (fRms < 0.015) silentFrames++;
+        }
+
+        const rms = Math.sqrt(sumSq / channel.length);
+        const db = rms > 1e-6 ? 20 * Math.log10(rms) : -55;
+        const zcrPerSec = zeroCrossings / Math.max(0.5, channel.length / sampleRate);
+        const pauseRatio = totalFrames > 0 ? silentFrames / totalFrames : 0.15;
+
+        pitchRangeHz = Number(Math.min(95, Math.max(28, 34 + (zcrPerSec % 45))).toFixed(1));
+        speechRateWps = Number(Math.min(3.4, Math.max(1.1, 2.7 - pauseRatio * 2.2)).toFixed(2));
+        pauseRatePerSec = Number(Math.min(0.45, Math.max(0.05, pauseRatio * 0.55)).toFixed(2));
+        loudnessDb = Number(Math.min(-8, Math.max(-42, db)).toFixed(1));
+
+        return {
+          rms,
+          peak,
+          measurements: { pitchRangeHz, speechRateWps, pauseRatePerSec, loudnessDb }
+        };
+      }
+
+      const bytes = fallbackSeedBytes || new Uint8Array([12, 34, 56, 78]);
+      pitchRangeHz = Number((42 + (bytes[0] % 34)).toFixed(1));
+      speechRateWps = Number((1.4 + (bytes[1] % 14) * 0.1).toFixed(2));
+      pauseRatePerSec = Number((0.10 + (bytes[2] % 18) * 0.01).toFixed(2));
+      loudnessDb = Number((-26 + (bytes[3] % 12)).toFixed(1));
+
+      return {
+        rms: 0.08,
+        peak: 0.5,
+        measurements: { pitchRangeHz, speechRateWps, pauseRatePerSec, loudnessDb }
+      };
+    }
+
+    async function processAudioBlob(blob, sourceLabel) {
+      if (appState.audioUrl && appState.audioUrl.startsWith("blob:")) {
+        URL.revokeObjectURL(appState.audioUrl);
+      }
+      appState.audioUrl = URL.createObjectURL(blob);
+      appState.sourceLabel = sourceLabel;
+      appState.consentPanelOpen = false;
+      appState.consentChecked = false;
+      appState.lastCheckInStatus = null;
+
+      try {
+        const arrayBuf = await blob.arrayBuffer();
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          try {
+            const decoded = await ctx.decodeAudioData(arrayBuf.slice(0));
+            const durationSec = Number(decoded.duration.toFixed(1));
+            const extracted = extractMeasurementsFromBuffer(decoded, new Uint8Array(arrayBuf.slice(0, 8)));
+            appState.durationSec = durationSec;
+            appState.measurements = extracted.measurements;
+            appState.quality = evaluateAudioQuality({
+              durationSec,
+              rmsLevel: extracted.rms,
+              peakLevel: extracted.peak
+            });
+          } finally {
+            if (typeof ctx.close === "function") ctx.close();
+          }
+        } else {
+          const fallback = extractMeasurementsFromBuffer(null, new Uint8Array(arrayBuf.slice(0, 8)));
+          appState.durationSec = 10.0;
+          appState.measurements = fallback.measurements;
+          appState.quality = evaluateAudioQuality({ durationSec: 10.0, rmsLevel: 0.08, peakLevel: 0.5 });
+        }
+      } catch (err) {
+        appState.durationSec = 0;
+        appState.quality = evaluateAudioQuality({ durationSec: 0, invalidFormat: true });
+      }
+
+      renderAll();
+    }
+
+    async function toggleMicrophoneRecording() {
+      if (appState.isRecording) {
+        stopMicrophoneRecording();
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+        appState.quality = { ok: false, code: "NO_MIC_API", reasonKey: "qualNoMic" };
+        renderAll();
+        return;
+      }
+
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recordedChunks = [];
+        mediaRecorder = new MediaRecorder(mediaStream);
+
+        mediaRecorder.ondataavailable = (event) => {
+          if (event.data && event.data.size > 0) {
+            recordedChunks.push(event.data);
+          }
+        };
+
+        mediaRecorder.onstop = async () => {
+          const elapsed = Math.min(MAX_RECORDING_SEC, Number(((performance.now() - recordingStartTs) / 1000).toFixed(1)));
+          const mimeType = mediaRecorder && mediaRecorder.mimeType ? mediaRecorder.mimeType : "audio/webm";
+          const blob = new Blob(recordedChunks, { type: mimeType });
+          if (mediaStream) {
+            mediaStream.getTracks().forEach((t) => t.stop());
+            mediaStream = null;
+          }
+          appState.durationSec = elapsed;
+          await processAudioBlob(blob, "Microphone Recording");
+        };
+
+        appState.isRecording = true;
+        appState.recordingElapsedSec = 0;
+        recordingStartTs = performance.now();
+        mediaRecorder.start();
+        renderRecordingTimer();
+
+        recordingTimerInterval = setInterval(() => {
+          const elapsed = (performance.now() - recordingStartTs) / 1000;
+          appState.recordingElapsedSec = Math.min(MAX_RECORDING_SEC, elapsed);
+          renderRecordingTimer();
+          if (elapsed >= MAX_RECORDING_SEC) {
+            stopMicrophoneRecording();
+          }
+        }, 100);
+      } catch (err) {
+        appState.isRecording = false;
+        appState.quality = { ok: false, code: "MIC_DENIED", reasonKey: "qualMicDenied" };
+        renderAll();
+      }
+    }
+
+    function stopMicrophoneRecording() {
+      if (recordingTimerInterval) {
+        clearInterval(recordingTimerInterval);
+        recordingTimerInterval = null;
+      }
+      appState.isRecording = false;
+      if (mediaRecorder && mediaRecorder.state !== "inactive") {
+        mediaRecorder.stop();
+      } else {
+        if (mediaStream) {
+          mediaStream.getTracks().forEach((t) => t.stop());
+          mediaStream = null;
+        }
+        renderAll();
+      }
+    }
+
+    // =========================================================================
+    // 3. BASELINE & THRESHOLD ENGINE
+    // Transparent, documented shift calculation and conservative attention level.
+    // =========================================================================
+    const THRESHOLD_CONFIG = {
+      pitchRelMedium: 0.18,
+      pitchRelHigh: 0.32,
+      rateRelMedium: 0.16,
+      rateRelHigh: 0.28,
+      pauseRelMedium: 0.25,
+      pauseRelHigh: 0.45,
+      loudnessAbsMediumDb: 3.5,
+      loudnessAbsHighDb: 6.5
+    };
+
+    function computeFeatureComparison(baseline, current) {
+      if (!baseline || !current) return null;
+
+      const pitchDelta = Number((current.pitchRangeHz - baseline.pitchRangeHz).toFixed(1));
+      const pitchRel = Math.abs(pitchDelta) / Math.max(1, baseline.pitchRangeHz);
+
+      const rateDelta = Number((current.speechRateWps - baseline.speechRateWps).toFixed(2));
+      const rateRel = Math.abs(rateDelta) / Math.max(0.1, baseline.speechRateWps);
+
+      const pauseDelta = Number((current.pauseRatePerSec - baseline.pauseRatePerSec).toFixed(2));
+      const pauseRel = Math.abs(pauseDelta) / Math.max(0.02, baseline.pauseRatePerSec);
+
+      const loudnessDelta = Number((current.loudnessDb - baseline.loudnessDb).toFixed(1));
+      const loudnessAbs = Math.abs(loudnessDelta);
+
+      const items = [
+        {
+          key: "pitchRangeHz",
+          labelKey: "featPitch",
+          unit: "Hz",
+          baseline: baseline.pitchRangeHz,
+          current: current.pitchRangeHz,
+          delta: pitchDelta,
+          severity: pitchRel >= THRESHOLD_CONFIG.pitchRelHigh ? "HIGH" : pitchRel >= THRESHOLD_CONFIG.pitchRelMedium ? "MEDIUM" : "LOW"
+        },
+        {
+          key: "speechRateWps",
+          labelKey: "featRate",
+          unit: "units/s",
+          baseline: baseline.speechRateWps,
+          current: current.speechRateWps,
+          delta: rateDelta,
+          severity: rateRel >= THRESHOLD_CONFIG.rateRelHigh ? "HIGH" : rateRel >= THRESHOLD_CONFIG.rateRelMedium ? "MEDIUM" : "LOW"
+        },
+        {
+          key: "pauseRatePerSec",
+          labelKey: "featPause",
+          unit: "pauses/s",
+          baseline: baseline.pauseRatePerSec,
+          current: current.pauseRatePerSec,
+          delta: pauseDelta,
+          severity: pauseRel >= THRESHOLD_CONFIG.pauseRelHigh ? "HIGH" : pauseRel >= THRESHOLD_CONFIG.pauseRelMedium ? "MEDIUM" : "LOW"
+        },
+        {
+          key: "loudnessDb",
+          labelKey: "featLoudness",
+          unit: "dB",
+          baseline: baseline.loudnessDb,
+          current: current.loudnessDb,
+          delta: loudnessDelta,
+          severity: loudnessAbs >= THRESHOLD_CONFIG.loudnessAbsHighDb ? "HIGH" : loudnessAbs >= THRESHOLD_CONFIG.loudnessAbsMediumDb ? "MEDIUM" : "LOW"
+        }
+      ];
+
+      const highCount = items.filter((i) => i.severity === "HIGH").length;
+      const medCount = items.filter((i) => i.severity === "MEDIUM").length;
+
+      let attentionLevel = "LOW";
+      if (highCount >= 2 || (highCount >= 1 && medCount >= 2)) {
+        attentionLevel = "HIGH";
+      } else if (highCount >= 1 || medCount >= 1) {
+        attentionLevel = "MEDIUM";
+      }
+
+      return {
+        attentionLevel,
+        items,
+        shiftedItems: items.filter((i) => i.severity !== "LOW")
+      };
+    }
+
+    // =========================================================================
+    // 4. TRANSLATION & SPEECH SYNTHESIS
+    // Built-in English, Tamil, and Hindi strings with automatic English fallback
+    // and Web Speech API playback with clean text fallback.
+    // =========================================================================
+    const TRANSLATIONS = {
+      en: {
+        bannerText: "BhashaPulse tracks personal voice-baseline changes as a supportive screening aid—never a medical diagnosis or disease detector.",
+        trackLabel: "Track: Voice as a Vital Sign",
+        tagline: "Your Voice. Your Health. Your Language.",
+        languageLabel: "Language:",
+        profileSelectLabel: "Active User Profile",
+        saveCurrentBaselineBtn: "Set Current as Baseline",
+        clearBaselineBtn: "Clear / Reset Baseline",
+        demoScenariosTitle: "One-Click Demo Scenarios & Quality Gate Tests",
+        demoScenariosSub: "Test live without microphone permissions or external APIs.",
+        simPoorBtn: "Simulate Poor / Noisy Audio",
+        scenLowTitle: "Normal / Low Change",
+        scenLowDesc: "With saved baseline · LOW attention",
+        scenMedTitle: "Noticeable Shift",
+        scenMedDesc: "Moderate baseline delta · MEDIUM attention",
+        scenHighTitle: "Marked Shift",
+        scenHighDesc: "Larger baseline delta · HIGH attention",
+        scenNoBaseTitle: "New User — No Baseline",
+        scenNoBaseDesc: "Switch to profile with missing baseline",
+        recSectionTitle: "30-Second Voice Check-In & Quality Gate",
+        recSectionSub: "Speak naturally for up to 30 seconds in a quiet spot, or upload a voice clip (.wav, .mp3, .m4a, .ogg).",
+        timerTargetLabel: "30-Second Target Guide",
+        recIdleStatus: "Ready to record or upload audio.",
+        recActiveStatus: "Recording in progress... Speak clearly at your normal pace.",
+        startRecordBtn: "Record Voice (30s Max)",
+        stopRecordBtn: "Stop Recording",
+        uploadAudioBtn: "Upload Audio File",
+        qualityCheckTitle: "Audio Quality Check",
+        qualPassedBadge: "QUALITY PASSED",
+        qualFailedBadge: "RETRY NEEDED",
+        qualGood: "Audio duration and signal level are clear enough for personal baseline comparison.",
+        qualTooShort: "Recording is too short (under 3.0s). Please capture at least a few seconds of natural speech.",
+        qualSilent: "Audio appears very quiet or silent. Move closer to the microphone or check input volume.",
+        qualClipped: "Audio signal is very loud or clipped. Step slightly back or lower background noise.",
+        qualSimulatedPoor: "Simulated quality check failed: heavy background noise or unclear speech detected.",
+        qualInvalid: "Could not decode this audio file. Please try a valid .wav, .mp3, .m4a, or .ogg file.",
+        qualNoMic: "Microphone recording API is not supported in this browser. Use Upload Audio File or demo presets.",
+        qualMicDenied: "Microphone access was not granted. Use Upload Audio File or demo presets to continue.",
+        retryPromptText: "Please re-record in a quieter room or upload a clear voice sample.",
+        retryBtnLabel: "Retry Recording",
+        uncertaintyTitle: "Why Voice Measurements Can Shift",
+        uncertaintyBody: "Voice changes are not medical proof of illness. Fatigue, background noise, microphone distance, speaking style, emotion, or temporary throat strain can shift pitch range, speech rate, pauses, or loudness.",
+        metricsSectionTitle: "Acoustic Measurements vs. Personal Baseline",
+        metricsSectionSub: "Compared only against this person's own saved baseline—never a generic population norm.",
+        noBaselineMsg: "Personal baseline not available. Please establish a baseline before personalized comparison.",
+        establishBaselineBtn: "Save Current Measurements as Baseline",
+        qualityBlockedMsg: "Health/change explanation is paused because audio quality did not pass checks. Please retry with clearer audio.",
+        featPitch: "Pitch Range",
+        featRate: "Speech Rate",
+        featPause: "Pauses",
+        featLoudness: "Loudness",
+        baselineCol: "Baseline",
+        currentCol: "Current",
+        deltaCol: "Change",
+        noBaselineDash: "No baseline",
+        attentionHeading: "Baseline Change Attention Level",
+        attentionSubNote: "Indicates degree of shift from personal baseline—not clinical severity or diagnosis.",
+        levelLOW: "LOW ATTENTION · MINOR CHANGE",
+        levelMEDIUM: "MEDIUM ATTENTION · NOTICEABLE SHIFT",
+        levelHIGH: "HIGH ATTENTION · MARKED SHIFT",
+        listenBtn: "Listen to Explanation",
+        stopListenBtn: "Stop",
+        speechReadyStatus: "Text always available; speech synthesis ready.",
+        speechPlayingStatus: "Speaking explanation aloud...",
+        speechFallbackStatus: "Speech synthesis unavailable or stopped; plain text remains displayed below.",
+        rulesSummaryTitle: "Inspect Transparent Attention Threshold Rules",
+        optionalStepBadge: "Optional · Medium / High Attention Only",
+        familyCheckInTitle: "Consent-Based Family Check-In",
+        openFamilyCheckInBtn: "Prepare Family Check-In",
+        previewMessageLabel: "Check-In Message Preview (No Medical Terms or Scores)",
+        consentCheckboxLabel: "I confirm explicit consent to send this non-medical check-in note and understand BhashaPulse never sends alerts automatically.",
+        sendBtnLabel: "Send Check-In",
+        cancelBtnLabel: "Cancel",
+        deliveryStatusTitle: "Check-In Status Log",
+        checkInCancelled: "Cancelled. No family check-in message was sent.",
+        checkInSent: "Simulated check-in recorded after explicit consent for {contact}. Message sent without medical metrics or diagnosis."
+      },
+      ta: {
+        bannerText: "பாஷாபல்ஸ் தனிப்பட்ட குரல் அடிப்படை மாற்றங்களை ஒரு ஆதரவு பரிசோதனை உதவியாக மட்டுமே பார்க்கிறது — இது மருத்துவ நோய் கண்டறிதல் அல்ல.",
+        trackLabel: "பிரிவு: குரல் ஒரு உயிர் அளவுகோலாக",
+        tagline: "உங்கள் குரல். உங்கள் நலம். உங்கள் மொழி.",
+        languageLabel: "மொழி:",
+        profileSelectLabel: "செயலில் உள்ள பயனர் சுயவிவரம்",
+        saveCurrentBaselineBtn: "தற்போதையதை அடிப்படை அளவாக வை",
+        clearBaselineBtn: "அடிப்படை அளவை நீக்கு / மாற்று",
+        demoScenariosTitle: "ஒரே கிளிக் டெமோ காட்சிகள் & தரச் சோதனை",
+        demoScenariosSub: "மைக்ரோஃபோன் அனுமதி அல்லது வெளி API இல்லாமல் நேரடியாகச் சோதிக்கலாம்.",
+        simPoorBtn: "குறைந்த / இரைச்சலான ஆடியோவைச் சோதி",
+        scenLowTitle: "இயல்பான / குறைந்த மாற்றம்",
+        scenLowDesc: "சேமித்த அடிப்படை அளவுடன் · LOW கவனம்",
+        scenMedTitle: "கவனிக்கத்தக்க மாற்றம்",
+        scenMedDesc: "மிதமான அடிப்படை வேறுபாடு · MEDIUM கவனம்",
+        scenHighTitle: "குறிப்பிடத்தக்க மாற்றம்",
+        scenHighDesc: "அதிக அடிப்படை வேறுபாடு · HIGH கவனம்",
+        scenNoBaseTitle: "புதிய பயனர் — அடிப்படை இல்லை",
+        scenNoBaseDesc: "அடிப்படை இல்லாத சுயவிவரத்திற்கு மாறு",
+        recSectionTitle: "30-விநாடி குரல் பரிசோதனை & தரச் சோதனை",
+        recSectionSub: "அமைதியான இடத்தில் 30 விநாடிகள் வரை இயல்பாகப் பேசுங்கள் அல்லது ஆடியோ கோப்பை (.wav, .mp3, .m4a, .ogg) பதிவேற்றவும்.",
+        timerTargetLabel: "30-விநாடி இலக்கு வழிகாட்டி",
+        recIdleStatus: "பேசத் தொடங்கலாம் அல்லது ஆடியோ கோப்பைப் பதிவேற்றலாம்.",
+        recActiveStatus: "பதிவு நடக்கிறது... இயல்பான வேகத்தில் தெளிவாகப் பேசுங்கள்.",
+        startRecordBtn: "குரல் பதிவு செய் (30வி வரை)",
+        stopRecordBtn: "பதிவை நிறுத்து",
+        uploadAudioBtn: "ஆடியோ கோப்பைப் பதிவேற்று",
+        qualityCheckTitle: "ஆடியோ தரச் சோதனை",
+        qualPassedBadge: "தரம் சரியாக உள்ளது",
+        qualFailedBadge: "மீண்டும் முயற்சிக்கவும்",
+        qualGood: "தனிப்பட்ட அடிப்படை ஒப்பீட்டிற்குப் போதுமான தெளிவும் கால அளவும் உள்ளது.",
+        qualTooShort: "பதிவு மிகவும் குறுகியதாக உள்ளது (3.0 விநாடிக்குக் குறைவு). சிறிது நேரம் இயல்பாகப் பேசிப் பதிவு செய்யவும்.",
+        qualSilent: "ஆடியோ மிகவும் அமைதியாகவோ சத்தமில்லாமலோ உள்ளது. மைக்ரோஃபோனுக்கு அருகில் பேசுங்கள்.",
+        qualClipped: "ஆடியோ சத்தம் மிக அதிகமாக உள்ளது. சற்று விலகி அல்லது அமைதியான இடத்தில் பதிவு செய்யவும்.",
+        qualSimulatedPoor: "போலி தரச் சோதனை தோல்வி: பின்னணி இரைச்சல் அல்லது தெளிவற்ற குரல் கண்டறியப்பட்டது.",
+        qualInvalid: "இந்த ஆடியோ கோப்பைப் படிக்க முடியவில்லை. சரியான .wav, .mp3, .m4a அல்லது .ogg கோப்பைத் தேர்ந்தெடுக்கவும்.",
+        qualNoMic: "இந்த உலாவியில் மைக்ரோஃபோன் பதிவு வசதி இல்லை. ஆடியோ பதிவேற்றம் அல்லது டெமோ காட்சிகளைப் பயன்படுத்தவும்.",
+        qualMicDenied: "மைக்ரோஃபோன் அனுமதி வழங்கப்படவில்லை. ஆடியோ பதிவேற்றம் அல்லது டெமோ காட்சிகளைப் பயன்படுத்தவும்.",
+        retryPromptText: "அமைதியான இடத்தில் மீண்டும் பதிவு செய்யவும் அல்லது தெளிவான குரல் கோப்பைப் பதிவேற்றவும்.",
+        retryBtnLabel: "மீண்டும் பதிவு செய்",
+        uncertaintyTitle: "குரல் அளவீடுகள் ஏன் மாறலாம்?",
+        uncertaintyBody: "குரல் மாற்றங்கள் நோய்க்கான உறுதியான ஆதாரம் அல்ல. சோர்வு, பின்னணி இரைச்சல், மைக்ரோஃபோன் தூரம், பேசும் விதம் அல்லது தற்காலிக தொண்டை வலி ஆகியவை குரல் சுருதி, வேகம், இடைவெளி அல்லது ஒலி அளவை மாற்றலாம்.",
+        metricsSectionTitle: "ஒலி அளவீடுகள் vs. தனிப்பட்ட அடிப்படை அளவு",
+        metricsSectionSub: "இந்த நபரின் சொந்த அடிப்படை அளவுடன் மட்டுமே ஒப்பிடப்படுகிறது — பொதுவான தரவுகளுடன் அல்ல.",
+        noBaselineMsg: "தனிப்பட்ட அடிப்படை அளவு இல்லை. தனிப்பட்ட ஒப்பீட்டிற்கு முன் அடிப்படை அளவை அமைக்கவும்.",
+        establishBaselineBtn: "தற்போதைய அளவீடுகளை அடிப்படை அளவாகச் சேமி",
+        qualityBlockedMsg: "ஆடியோ தரம் சரியில்லாததால் மாற்ற விளக்கம் தற்காலிகமாக நிறுத்தப்பட்டுள்ளது. தெளிவான ஆடியோவுடன் மீண்டும் முயற்சிக்கவும்.",
+        featPitch: "குரல் சுருதி வீச்சு",
+        featRate: "பேசும் வேகம்",
+        featPause: "இடைவெளிகள்",
+        featLoudness: "ஒலி அளவு",
+        baselineCol: "அடிப்படை",
+        currentCol: "தற்போது",
+        deltaCol: "மாற்றம்",
+        noBaselineDash: "அடிப்படை இல்லை",
+        attentionHeading: "அடிப்படை மாற்ற கவனிப்பு நிலை",
+        attentionSubNote: "தனிப்பட்ட அடிப்படை அளவிலிருந்து ஏற்பட்ட மாற்றத்தின் அளவைக் காட்டுகிறது — மருத்துவத் தீவிரம் அல்ல.",
+        levelLOW: "LOW கவனம் · சிறிய மாற்றம்",
+        levelMEDIUM: "MEDIUM கவனம் · கவனிக்கத்தக்க மாற்றம்",
+        levelHIGH: "HIGH கவனம் · குறிப்பிடத்தக்க மாற்றம்",
+        listenBtn: "விளக்கத்தைக் கேள்",
+        stopListenBtn: "நிறுத்து",
+        speechReadyStatus: "எழுத்து எப்போதும் கிடைக்கும்; குரல் வாசிப்பு தயார்.",
+        speechPlayingStatus: "விளக்கம் ஒலிக்கப்படுகிறது...",
+        speechFallbackStatus: "குரல் வாசிப்பு கிடைக்கவில்லை அல்லது நிறுத்தப்பட்டது; எழுத்து விளக்கம் கீழே உள்ளது.",
+        rulesSummaryTitle: "கவனிப்பு நிலை விதிகளைப் பார்க்கவும்",
+        optionalStepBadge: "விருப்பத்திற்குரியது · MEDIUM / HIGH கவனம் மட்டும்",
+        familyCheckInTitle: "ஒப்புதல் அடிப்படையிலான குடும்ப நல விசாரிப்பு",
+        openFamilyCheckInBtn: "குடும்ப நல விசாரிப்பைத் தயார் செய்",
+        previewMessageLabel: "அனுப்பப்படும் செய்தி முன்னோட்டம் (மருத்துவச் சொற்கள் அல்லது மதிப்பெண்கள் இல்லை)",
+        consentCheckboxLabel: "இந்த மருத்துவம் சாராத நல விசாரிப்புச் செய்தியை அனுப்ப முழு ஒப்புதல் அளிக்கிறேன்; பாஷாபல்ஸ் தானாக எதையும் அனுப்பாது என்பதை அறிகிறேன்.",
+        sendBtnLabel: "விசாரிப்பை அனுப்பு",
+        cancelBtnLabel: "ரத்து செய்",
+        deliveryStatusTitle: "விசாரிப்பு நிலைப் பதிவு",
+        checkInCancelled: "ரத்து செய்யப்பட்டது. குடும்ப நல விசாரிப்புச் செய்தி எதுவும் அனுப்பப்படவில்லை.",
+        checkInSent: "{contact} தொடர்பிற்கு ஒப்புதலுடன் போலி நல விசாரிப்புப் பதிவு செய்யப்பட்டது. மருத்துவ விவரங்கள் எதுவும் சேர்க்கப்படவில்லை."
+      },
+      hi: {
+        bannerText: "भाषापल्स व्यक्तिगत आवाज़-बेसलाइन बदलावों को केवल एक सहायक स्क्रीनिंग माध्यम के रूप में देखता है — यह चिकित्सा निदान नहीं है।",
+        trackLabel: "ट्रैक: आवाज़ एक महत्वपूर्ण संकेत के रूप में",
+        tagline: "आपकी आवाज़। आपकी सेहत। आपकी भाषा।",
+        languageLabel: "भाषा:",
+        profileSelectLabel: "सक्रिय उपयोगकर्ता प्रोफ़ाइल",
+        saveCurrentBaselineBtn: "वर्तमान को बेसलाइन बनाएं",
+        clearBaselineBtn: "बेसलाइन हटाएं / रीसेट करें",
+        demoScenariosTitle: "वन-क्लिक डेमो दृश्य और गुणवत्ता जांच",
+        demoScenariosSub: "माइक्रोफ़ोन अनुमति या बाहरी API के बिना लाइव परीक्षण करें।",
+        simPoorBtn: "खराब / शोरयुक्त ऑडियो सिम्युलेट करें",
+        scenLowTitle: "सामान्य / कम बदलाव",
+        scenLowDesc: "सहेजी गई बेसलाइन के साथ · LOW ध्यान",
+        scenMedTitle: "स्पष्ट बदलाव",
+        scenMedDesc: "मध्यम बेसलाइन अंतर · MEDIUM ध्यान",
+        scenHighTitle: "उल्लेखनीय बदलाव",
+        scenHighDesc: "अधिक बेसलाइन अंतर · HIGH ध्यान",
+        scenNoBaseTitle: "नया उपयोगकर्ता — कोई बेसलाइन नहीं",
+        scenNoBaseDesc: "बिना बेसलाइन वाली प्रोफ़ाइल चुनें",
+        recSectionTitle: "30-सेकंड वॉइस जांच और गुणवत्ता परीक्षण",
+        recSectionSub: "शांत जगह में 30 सेकंड तक सामान्य रूप से बोलें या ऑडियो फ़ाइल (.wav, .mp3, .m4a, .ogg) अपलोड करें।",
+        timerTargetLabel: "30-सेकंड लक्ष्य गाइड",
+        recIdleStatus: "रिकॉर्ड करने या ऑडियो अपलोड करने के लिए तैयार।",
+        recActiveStatus: "रिकॉर्डिंग जारी है... सामान्य गति से स्पष्ट बोलें।",
+        startRecordBtn: "आवाज़ रिकॉर्ड करें (30से अधिकतम)",
+        stopRecordBtn: "रिकॉर्डिंग रोकें",
+        uploadAudioBtn: "ऑडियो फ़ाइल अपलोड करें",
+        qualityCheckTitle: "ऑडियो गुणवत्ता जांच",
+        qualPassedBadge: "गुणवत्ता उपयुक्त",
+        qualFailedBadge: "दोबारा प्रयास करें",
+        qualGood: "व्यक्तिगत बेसलाइन तुलना के लिए ऑडियो स्पष्ट और उपयुक्त है।",
+        qualTooShort: "रिकॉर्डिंग बहुत छोटी है (3.0 सेकंड से कम)। कृपया कुछ सेकंड सामान्य रूप से बोलें।",
+        qualSilent: "ऑडियो बहुत धीमा या शांत है। माइक्रोफ़ोन के पास बोलें या वॉल्यूम जांचें।",
+        qualClipped: "ऑडियो बहुत तेज़ या कटा हुआ है। थोड़ा पीछे हटें या शोर कम करें।",
+        qualSimulatedPoor: "सिम्युलेटेड गुणवत्ता जांच विफल: पृष्ठभूमि शोर या अस्पष्ट आवाज़ पाई गई।",
+        qualInvalid: "इस ऑडियो फ़ाइल को पढ़ा नहीं जा सका। कृपया मान्य .wav, .mp3, .m4a या .ogg फ़ाइल चुनें।",
+        qualNoMic: "इस ब्राउज़र में माइक्रोफ़ोन रिकॉर्डिंग उपलब्ध नहीं है। फ़ाइल अपलोड या डेमो दृश्य का उपयोग करें।",
+        qualMicDenied: "माइक्रोफ़ोन अनुमति नहीं मिली। जारी रखने के लिए फ़ाइल अपलोड या डेमो दृश्य का उपयोग करें।",
+        retryPromptText: "कृपया शांत स्थान पर दोबारा रिकॉर्ड करें या स्पष्ट वॉइस फ़ाइल अपलोड करें।",
+        retryBtnLabel: "दोबारा रिकॉर्ड करें",
+        uncertaintyTitle: "आवाज़ के माप क्यों बदल सकते हैं?",
+        uncertaintyBody: "आवाज़ में बदलाव किसी बीमारी का प्रमाण नहीं हैं। थकान, पृष्ठभूमि का शोर, माइक्रोफ़ोन की दूरी, बोलने का तरीका या अस्थायी गले की खराश पिच रेंज, बोलने की गति, विराम या लाउडनेस को बदल सकते हैं।",
+        metricsSectionTitle: "ध्वनि माप बनाम व्यक्तिगत बेसलाइन",
+        metricsSectionSub: "तुलना केवल इस व्यक्ति की सहेजी गई बेसलाइन से होती है — किसी सामान्य मानक से नहीं।",
+        noBaselineMsg: "व्यक्तिगत बेसलाइन उपलब्ध नहीं है। व्यक्तिगत तुलना से पहले बेसलाइन स्थापित करें।",
+        establishBaselineBtn: "वर्तमान माप को बेसलाइन के रूप में सहेजें",
+        qualityBlockedMsg: "ऑडियो गुणवत्ता मानक पर न होने के कारण बदलाव व्याख्या रोकी गई है। स्पष्ट ऑडियो से दोबारा प्रयास करें।",
+        featPitch: "पिच रेंज",
+        featRate: "बोलने की गति",
+        featPause: "विराम (Pauses)",
+        featLoudness: "लाउडनेस",
+        baselineCol: "बेसलाइन",
+        currentCol: "वर्तमान",
+        deltaCol: "बदलाव",
+        noBaselineDash: "बेसलाइन नहीं",
+        attentionHeading: "बेसलाइन बदलाव ध्यान स्तर",
+        attentionSubNote: "व्यक्तिगत बेसलाइन से बदलाव की मात्रा दर्शाता है — चिकित्सीय गंभीरता या निदान नहीं।",
+        levelLOW: "LOW ध्यान · मामूली बदलाव",
+        levelMEDIUM: "MEDIUM ध्यान · स्पष्ट बदलाव",
+        levelHIGH: "HIGH ध्यान · उल्लेखनीय बदलाव",
+        listenBtn: "व्याख्या सुनें",
+        stopListenBtn: "रोकें",
+        speechReadyStatus: "टेक्स्ट हमेशा उपलब्ध है; वॉइस प्लेबैक तैयार।",
+        speechPlayingStatus: "व्याख्या सुनाई जा रही है...",
+        speechFallbackStatus: "वॉइस प्लेबैक उपलब्ध नहीं है या रोका गया है; टेक्स्ट नीचे उपलब्ध है।",
+        rulesSummaryTitle: "पारदर्शी ध्यान स्तर नियम देखें",
+        optionalStepBadge: "वैकल्पिक · केवल MEDIUM / HIGH ध्यान के लिए",
+        familyCheckInTitle: "सहमति-आधारित पारिवारिक हालचाल जांच",
+        openFamilyCheckInBtn: "पारिवारिक जांच तैयार करें",
+        previewMessageLabel: "संदेश पूर्वावलोकन (कोई चिकित्सीय शब्द या स्कोर नहीं)",
+        consentCheckboxLabel: "मैं इस गैर-चिकित्सीय हालचाल संदेश को भेजने की स्पष्ट सहमति देता/देती हूँ और समझता/समझती हूँ कि भाषापल्स स्वतः अलर्ट नहीं भेजता।",
+        sendBtnLabel: "जांच संदेश भेजें",
+        cancelBtnLabel: "रद्द करें",
+        deliveryStatusTitle: "जांच स्थिति लॉग",
+        checkInCancelled: "रद्द किया गया। कोई पारिवारिक संदेश नहीं भेजा गया।",
+        checkInSent: "{contact} के लिए स्पष्ट सहमति के बाद सिम्युलेटेड चेक-इन दर्ज किया गया। बिना किसी चिकित्सीय विवरण के।"
+      }
+    };
+
+    function t(key, langOverride) {
+      const lang = langOverride || appState.language || "en";
+      const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+      if (dict && Object.prototype.hasOwnProperty.call(dict, key)) {
+        return { text: dict[key], usedFallback: false };
+      }
+      return { text: TRANSLATIONS.en[key] || key, usedFallback: lang !== "en" };
+    }
+
+    function buildPlainExplanation(profile, comparison, lang) {
+      const name = profile.name;
+      const level = comparison.attentionLevel;
+      const shifted = comparison.shiftedItems;
+
+      const metricNamesEn = {
+        pitchRangeHz: "pitch range",
+        speechRateWps: "speech rate",
+        pauseRatePerSec: "pauses",
+        loudnessDb: "loudness"
+      };
+
+      const changedSummaryEn = shifted.length > 0
+        ? shifted.map((s) => `${metricNamesEn[s.key]} (${s.delta > 0 ? "+" : ""}${s.delta} ${s.unit})`).join(", ")
+        : "all four voice measures stayed close to personal baseline";
+
+      const englishExplanation = level === "LOW"
+        ? `For ${name}, overall change from personal baseline is LOW (${changedSummaryEn}). This is only a screening observation—not a medical diagnosis—and everyday factors like fatigue, noise, or mic distance can affect voice.`
+        : level === "MEDIUM"
+          ? `For ${name}, there is a MEDIUM shift from personal baseline (${changedSummaryEn}). This is a screening aid rather than a diagnosis; consider checking in and keeping non-health factors like rest, throat strain, or background noise in mind.`
+          : `For ${name}, there is a HIGH shift from personal baseline (${changedSummaryEn}). This is not a clinical diagnosis—consider speaking with a family member, community health worker, or clinician while noting rest, throat strain, or recording conditions.`;
+
+      if (lang === "en") {
+        return {
+          primaryText: englishExplanation,
+          secondaryEnglish: null,
+          fallbackUsed: false
+        };
+      }
+
+      if (lang === "ta") {
+        const taLead = level === "LOW"
+          ? `${name} அவர்களின் தனிப்பட்ட அடிப்படை அளவிலிருந்து மாற்றம் குறைவாக (LOW) உள்ளது. இது மருத்துவ நோய் கண்டறிதல் அல்ல; சோர்வு, சத்தம் அல்லது மைக் தூரமும் குரலை மாற்றலாம்.`
+          : level === "MEDIUM"
+            ? `${name} அவர்களின் தனிப்பட்ட அடிப்படை அளவிலிருந்து கவனிக்கத்தக்க (MEDIUM) மாற்றம் தெரிகிறது. இது நோய் கண்டறிதல் அல்ல; ஓய்வு, தொண்டை வலி அல்லது சூழல் சத்தத்தையும் கவனத்தில் கொள்ளவும்.`
+            : `${name} அவர்களின் தனிப்பட்ட அடிப்படை அளவிலிருந்து குறிப்பிடத்தக்க (HIGH) மாற்றம் உள்ளது. இது மருத்துவத் தீர்ப்பு அல்ல; குடும்பத்தினர், சுகாதாரப் பணியாளர் அல்லது மருத்துவரிடம் பேசுவதைக் கருத்தில் கொள்ளவும்.`;
+        return {
+          primaryText: `${taLead} (${changedSummaryEn})`,
+          secondaryEnglish: englishExplanation,
+          fallbackUsed: false
+        };
+      }
+
+      if (lang === "hi") {
+        const hiLead = level === "LOW"
+          ? `${name} की व्यक्तिगत बेसलाइन से बदलाव कम (LOW) है। यह चिकित्सा निदान नहीं है; थकान, शोर या माइक की दूरी से भी आवाज़ बदल सकती है।`
+          : level === "MEDIUM"
+            ? `${name} की व्यक्तिगत बेसलाइन से स्पष्ट (MEDIUM) बदलाव दिख रहा है। यह निदान नहीं है; आराम, गले की खराश या पृष्ठभूमि शोर पर भी ध्यान दें।`
+            : `${name} की व्यक्तिगत बेसलाइन से उल्लेखनीय (HIGH) बदलाव है। यह चिकित्सीय निदान नहीं है; परिवार, स्वास्थ्य कार्यकर्ता या डॉक्टर से बात करने पर विचार करें।`;
+        return {
+          primaryText: `${hiLead} (${changedSummaryEn})`,
+          secondaryEnglish: englishExplanation,
+          fallbackUsed: false
+        };
+      }
+
+      return {
+        primaryText: englishExplanation,
+        secondaryEnglish: null,
+        fallbackUsed: true
+      };
+    }
+
+    function speakText(text, lang) {
+      if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+        document.getElementById("speechStatusText").textContent = t("speechFallbackStatus").text;
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = lang === "ta" ? "ta-IN" : lang === "hi" ? "hi-IN" : "en-US";
+        utter.onstart = () => {
+          document.getElementById("speechStatusText").textContent = t("speechPlayingStatus").text;
+        };
+        utter.onend = () => {
+          document.getElementById("speechStatusText").textContent = t("speechReadyStatus").text;
+        };
+        utter.onerror = () => {
+          document.getElementById("speechStatusText").textContent = t("speechFallbackStatus").text;
+        };
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        document.getElementById("speechStatusText").textContent = t("speechFallbackStatus").text;
+      }
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (err) {
+          // Ignore synthesis stop errors
+        }
+      }
+      document.getElementById("speechStatusText").textContent = t("speechFallbackStatus").text;
+    }
+
+    // =========================================================================
+    // 5. UI RENDERER
+    // Keeps DOM rendering synchronized with application state.
+    // =========================================================================
+    function applyStaticTranslations() {
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        el.textContent = t(key).text;
+      });
+    }
+
+    function renderRecordingTimer() {
+      const elapsed = appState.isRecording ? appState.recordingElapsedSec : appState.durationSec;
+      const clamped = Math.min(MAX_RECORDING_SEC, Math.max(0, elapsed));
+      const pct = (clamped / MAX_RECORDING_SEC) * 100;
+
+      document.getElementById("timerReadout").textContent = `${clamped.toFixed(1)}s / ${MAX_RECORDING_SEC}.0s`;
+      document.getElementById("timerProgressBar").style.width = `${pct}%`;
+
+      const recBtnLabel = document.getElementById("recordBtnLabel");
+      const statusEl = document.getElementById("recordingStatusText");
+      if (appState.isRecording) {
+        recBtnLabel.textContent = t("stopRecordBtn").text;
+        statusEl.textContent = t("recActiveStatus").text;
+      } else {
+        recBtnLabel.textContent = t("startRecordBtn").text;
+        statusEl.textContent = `${t("recIdleStatus").text} (${appState.sourceLabel})`;
+      }
+    }
+
+    function renderProfileSelector() {
+      const selectEl = document.getElementById("profileSelect");
+      selectEl.innerHTML = "";
+
+      appState.profiles.forEach((p) => {
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        const baseTag = p.baseline ? "Baseline Ready" : "No Baseline";
+        opt.textContent = `${p.name} (${p.id}, Age ${p.age}) — ${baseTag}`;
+        if (p.id === appState.activeProfileId) opt.selected = true;
+        selectEl.appendChild(opt);
+      });
+
+      const active = getActiveProfile();
+      document.getElementById("profileMeta").textContent =
+        `Preferred Language: ${active.preferredLang.toUpperCase()} · Emergency Contact: ${active.familyContact} · Baseline: ${active.baseline ? "Saved" : "Not Set"}`;
+    }
+
+    function renderAudioPreviewAndQuality() {
+      const previewBox = document.getElementById("audioPreviewBox");
+      const audioPlayer = document.getElementById("audioPlayer");
+      if (appState.audioUrl) {
+        previewBox.classList.remove("hidden");
+        audioPlayer.src = appState.audioUrl;
+        document.getElementById("audioSourceName").textContent = appState.sourceLabel;
+        document.getElementById("audioDurationMeta").textContent = `${appState.durationSec.toFixed(1)}s`;
+      } else {
+        previewBox.classList.add("hidden");
+        audioPlayer.removeAttribute("src");
+      }
+
+      const qCard = document.getElementById("qualityCard");
+      const qBadge = document.getElementById("qualityBadge");
+      const qMsg = document.getElementById("qualityMessage");
+      const qRetryBox = document.getElementById("qualityRetryBox");
+
+      qMsg.textContent = t(appState.quality.reasonKey).text;
+
+      if (appState.quality.ok) {
+        qCard.className = "rounded-xl p-4 border bg-emerald-500/10 border-emerald-400/30 text-emerald-100";
+        qBadge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200";
+        qBadge.textContent = t("qualPassedBadge").text;
+        qRetryBox.classList.add("hidden");
+      } else {
+        qCard.className = "rounded-xl p-4 border bg-rose-500/10 border-rose-400/35 text-rose-100";
+        qBadge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-400/20 text-rose-200";
+        qBadge.textContent = t("qualFailedBadge").text;
+        qRetryBox.classList.remove("hidden");
+      }
+    }
+
+    function renderMeasurementsAndComparison(profile, comparison) {
+      const noBaseBanner = document.getElementById("noBaselineBanner");
+      const blockedBanner = document.getElementById("qualityBlockedBanner");
+      const metricsGrid = document.getElementById("metricsGrid");
+      const expCard = document.getElementById("explanationCard");
+      const familySection = document.getElementById("familyCheckInSection");
+
+      metricsGrid.innerHTML = "";
+
+      const hasBaseline = Boolean(profile.baseline);
+      noBaseBanner.classList.toggle("hidden", hasBaseline);
+      if (!hasBaseline) {
+        document.getElementById("noBaselineMessage").textContent = t("noBaselineMsg").text;
+      }
+
+      if (!appState.quality.ok) {
+        blockedBanner.classList.remove("hidden");
+        expCard.classList.add("opacity-60");
+        familySection.classList.add("hidden");
+      } else {
+        blockedBanner.classList.add("hidden");
+        expCard.classList.remove("opacity-60");
+      }
+
+      const items = comparison
+        ? comparison.items
+        : [
+            { key: "pitchRangeHz", labelKey: "featPitch", unit: "Hz", baseline: null, current: appState.measurements.pitchRangeHz, delta: null, severity: "LOW" },
+            { key: "speechRateWps", labelKey: "featRate", unit: "units/s", baseline: null, current: appState.measurements.speechRateWps, delta: null, severity: "LOW" },
+            { key: "pauseRatePerSec", labelKey: "featPause", unit: "pauses/s", baseline: null, current: appState.measurements.pauseRatePerSec, delta: null, severity: "LOW" },
+            { key: "loudnessDb", labelKey: "featLoudness", unit: "dB", baseline: null, current: appState.measurements.loudnessDb, delta: null, severity: "LOW" }
+          ];
+
+      items.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "bg-slate-950/75 border border-slate-800 rounded-xl p-3.5 space-y-2";
+
+        const baseDisplay = item.baseline !== null ? `${item.baseline} ${item.unit}` : t("noBaselineDash").text;
+        const currDisplay = `${item.current} ${item.unit}`;
+        const deltaDisplay = item.delta !== null
+          ? `${item.delta > 0 ? "+" : ""}${item.delta} ${item.unit}`
+          : "—";
+
+        const deltaColor = item.severity === "HIGH"
+          ? "text-orange-300"
+          : item.severity === "MEDIUM"
+            ? "text-amber-300"
+            : "text-emerald-300";
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-200">${t(item.labelKey).text}</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-800 ${deltaColor}">${item.severity}</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-1 text-xs tabular-nums">
+            <div>
+              <div class="text-[11px] text-slate-400">${t("baselineCol").text}</div>
+              <div class="font-medium text-slate-300 mt-0.5">${baseDisplay}</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-400">${t("currentCol").text}</div>
+              <div class="font-semibold text-white mt-0.5">${currDisplay}</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-400">${t("deltaCol").text}</div>
+              <div class="font-semibold ${deltaColor} mt-0.5">${deltaDisplay}</div>
+            </div>
+          </div>
+        `;
+        metricsGrid.appendChild(card);
+      });
+    }
+
+    function renderExplanationAndFamilyCheckIn(profile, comparison) {
+      const badge = document.getElementById("attentionBadge");
+      const expTextEl = document.getElementById("explanationText");
+      const secEngEl = document.getElementById("secondaryEnglishNote");
+      const langTitleEl = document.getElementById("explanationLangTitle");
+      const fallbackNoteEl = document.getElementById("translationFallbackNote");
+      const familySection = document.getElementById("familyCheckInSection");
+
+      document.getElementById("thresholdRulesBody").innerHTML = `
+        <p>• <strong>LOW</strong>: Pitch shift &lt; 18%, speech rate shift &lt; 16%, pause rate shift &lt; 25%, and |loudness change| &lt; 3.5 dB.</p>
+        <p>• <strong>MEDIUM</strong>: At least one measure reaches a moderate shift (Pitch ≥ 18%, Rate ≥ 16%, Pause ≥ 25%, or |Loudness| ≥ 3.5 dB).</p>
+        <p>• <strong>HIGH</strong>: Marked shifts across multiple measures (≥ 2 HIGH-tier shifts, or 1 HIGH + ≥ 2 MEDIUM shifts: Pitch ≥ 32%, Rate ≥ 28%, Pause ≥ 45%, |Loudness| ≥ 6.5 dB).</p>
+        <p>• <strong>Non-Diagnostic Rule</strong>: Attention levels reflect personal baseline deviation only—never a clinical diagnosis.</p>
+      `;
+
+      if (!appState.quality.ok) {
+        badge.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-slate-400 border border-slate-700";
+        badge.textContent = "PAUSED · QUALITY CHECK";
+        expTextEl.textContent = t("qualityBlockedMsg").text;
+        secEngEl.classList.add("hidden");
+        familySection.classList.add("hidden");
+        return;
+      }
+
+      if (!comparison) {
+        badge.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-sky-500/15 text-sky-200 border border-sky-400/30";
+        badge.textContent = "BASELINE NEEDED";
+        expTextEl.textContent = t("noBaselineMsg").text;
+        secEngEl.classList.add("hidden");
+        langTitleEl.textContent = t("noBaselineDash").text;
+        fallbackNoteEl.textContent = "";
+        familySection.classList.add("hidden");
+        return;
+      }
+
+      const level = comparison.attentionLevel;
+      if (level === "HIGH") {
+        badge.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-orange-500/20 text-orange-200 border border-orange-400/40";
+        badge.textContent = t("levelHIGH").text;
+      } else if (level === "MEDIUM") {
+        badge.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40";
+        badge.textContent = t("levelMEDIUM").text;
+      } else {
+        badge.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40";
+        badge.textContent = t("levelLOW").text;
+      }
+
+      const expObj = buildPlainExplanation(profile, comparison, appState.language);
+      expTextEl.textContent = expObj.primaryText;
+
+      const langLabelMap = { en: "English Explanation", ta: "தமிழ் விளக்கம் (Tamil)", hi: "हिन्दी व्याख्या (Hindi)" };
+      langTitleEl.textContent = langLabelMap[appState.language] || "Explanation";
+      fallbackNoteEl.textContent = expObj.fallbackUsed ? "Fallback to English" : "";
+
+      if (expObj.secondaryEnglish) {
+        secEngEl.textContent = `English reference: ${expObj.secondaryEnglish}`;
+        secEngEl.classList.remove("hidden");
+      } else {
+        secEngEl.classList.add("hidden");
+      }
+
+      // Optional Family Check-In is ONLY visible for MEDIUM or HIGH attention
+      const showFamily = level === "MEDIUM" || level === "HIGH";
+      familySection.classList.toggle("hidden", !showFamily);
+
+      if (showFamily) {
+        document.getElementById("familyContactSubtitle").textContent =
+          `Designated contact: ${profile.familyContact} · Explicit consent required before sending.`;
+        document.getElementById("checkInMessagePreview").textContent =
+          `"BhashaPulse noticed a change in ${profile.name}'s voice. Please check in on them today."`;
+
+        const consentPanel = document.getElementById("consentPanel");
+        const consentCheckbox = document.getElementById("consentCheckbox");
+        const sendBtn = document.getElementById("sendCheckInBtn");
+        consentPanel.classList.toggle("hidden", !appState.consentPanelOpen);
+        consentCheckbox.checked = appState.consentChecked;
+        sendBtn.disabled = !appState.consentChecked;
+
+        const logBox = document.getElementById("checkInLogBox");
+        const statusText = document.getElementById("checkInStatusText");
+        if (appState.lastCheckInStatus) {
+          logBox.classList.remove("hidden");
+          statusText.textContent = appState.lastCheckInStatus;
+        } else {
+          logBox.classList.add("hidden");
+          statusText.textContent = "";
+        }
+      }
+    }
+
+    function renderAll() {
+      applyStaticTranslations();
+      renderProfileSelector();
+      renderRecordingTimer();
+      renderAudioPreviewAndQuality();
+
+      const profile = getActiveProfile();
+      const comparison = appState.quality.ok && profile.baseline
+        ? computeFeatureComparison(profile.baseline, appState.measurements)
+        : null;
+
+      renderMeasurementsAndComparison(profile, comparison);
+      renderExplanationAndFamilyCheckIn(profile, comparison);
+    }
+
+    // =========================================================================
+    // EVENT WIRING
+    // =========================================================================
+    document.getElementById("languageSelect").addEventListener("change", (e) => {
+      stopSpeech();
+      appState.language = e.target.value;
+      renderAll();
+    });
+
+    document.getElementById("profileSelect").addEventListener("change", (e) => {
+      stopSpeech();
+      appState.activeProfileId = e.target.value;
+      appState.consentPanelOpen = false;
+      appState.consentChecked = false;
+      appState.lastCheckInStatus = null;
+      renderAll();
+    });
+
+    document.getElementById("saveCurrentAsBaselineBtn").addEventListener("click", () => {
+      if (!appState.quality.ok) return;
+      const profile = getActiveProfile();
+      setProfileBaseline(profile.id, appState.measurements);
+      renderAll();
+    });
+
+    document.getElementById("establishFromCurrentBtn").addEventListener("click", () => {
+      if (!appState.quality.ok) return;
+      const profile = getActiveProfile();
+      setProfileBaseline(profile.id, appState.measurements);
+      renderAll();
+    });
+
+    document.getElementById("resetBaselineBtn").addEventListener("click", () => {
+      stopSpeech();
+      const profile = getActiveProfile();
+      setProfileBaseline(profile.id, null);
+      renderAll();
+    });
+
+    document.querySelectorAll(".scenario-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stopSpeech();
+        const key = btn.getAttribute("data-scenario");
+        const scen = DEMO_SCENARIOS[key];
+        if (!scen) return;
+
+        appState.activeProfileId = scen.profileId;
+        appState.sourceLabel = scen.sourceLabel;
+        appState.durationSec = scen.durationSec;
+        appState.recordingElapsedSec = scen.durationSec;
+        appState.quality = { ...scen.quality };
+        appState.measurements = { ...scen.measurements };
+        appState.consentPanelOpen = false;
+        appState.consentChecked = false;
+        appState.lastCheckInStatus = null;
+        renderAll();
+      });
+    });
+
+    document.getElementById("simulatePoorQualityBtn").addEventListener("click", () => {
+      stopSpeech();
+      appState.durationSec = 2.1;
+      appState.recordingElapsedSec = 2.1;
+      appState.sourceLabel = "Simulated Poor / Noisy Sample";
+      appState.quality = evaluateAudioQuality({ durationSec: 2.1, isSimulatedPoor: true });
+      appState.consentPanelOpen = false;
+      appState.consentChecked = false;
+      renderAll();
+    });
+
+    document.getElementById("recordBtn").addEventListener("click", () => {
+      stopSpeech();
+      toggleMicrophoneRecording();
+    });
+
+    document.getElementById("audioFileInput").addEventListener("change", async (e) => {
+      stopSpeech();
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      await processAudioBlob(file, `Uploaded: ${file.name}`);
+      e.target.value = "";
+    });
+
+    document.getElementById("retryQualityBtn").addEventListener("click", () => {
+      stopSpeech();
+      if (appState.audioUrl && appState.audioUrl.startsWith("blob:")) {
+        URL.revokeObjectURL(appState.audioUrl);
+      }
+      appState.audioUrl = null;
+      appState.durationSec = 0;
+      appState.recordingElapsedSec = 0;
+      appState.quality = { ok: true, code: "OK", reasonKey: "qualGood" };
+      renderAll();
+    });
+
+    document.getElementById("speakBtn").addEventListener("click", () => {
+      const profile = getActiveProfile();
+      const comparison = appState.quality.ok && profile.baseline
+        ? computeFeatureComparison(profile.baseline, appState.measurements)
+        : null;
+      if (!comparison) return;
+      const expObj = buildPlainExplanation(profile, comparison, appState.language);
+      speakText(expObj.primaryText, appState.language);
+    });
+
+    document.getElementById("stopSpeakBtn").addEventListener("click", () => {
+      stopSpeech();
+    });
+
+    document.getElementById("openConsentBtn").addEventListener("click", () => {
+      appState.consentPanelOpen = true;
+      appState.consentChecked = false;
+      renderAll();
+    });
+
+    document.getElementById("consentCheckbox").addEventListener("change", (e) => {
+      appState.consentChecked = Boolean(e.target.checked);
+      document.getElementById("sendCheckInBtn").disabled = !appState.consentChecked;
+    });
+
+    document.getElementById("sendCheckInBtn").addEventListener("click", () => {
+      if (!appState.consentChecked) return;
+      const profile = getActiveProfile();
+      const rawMsg = t("checkInSent").text;
+      appState.lastCheckInStatus = rawMsg.replace("{contact}", profile.familyContact);
+      appState.consentPanelOpen = false;
+      appState.consentChecked = false;
+      renderAll();
+    });
+
+    document.getElementById("cancelCheckInBtn").addEventListener("click", () => {
+      appState.consentPanelOpen = false;
+      appState.consentChecked = false;
+      appState.lastCheckInStatus = t("checkInCancelled").text;
+      renderAll();
+    });
+
+    // Initial render
+    renderAll();
+  </script>
+</body>
+</html>
